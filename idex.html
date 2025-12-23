@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Songs</title>
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #6b8ebe;
+            --accent-color: #ff6b6b;
+            --background-color: #f8f9fa;
+            --text-color: #333;
+            --card-background: #fff;
+            --border-color: #dee2e6;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 10px;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 30px;
+            font-size: 1rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
+        }
+
+        .search-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 24px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .search-button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .episodes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+
+        .episode-card {
+            background-color: var(--card-background);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .episode-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .episode-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .episode-description {
+            flex: 1;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .audio-player {
+            width: 100%;
+            margin: 15px 0;
+            background-color: #f1f3f5;
+            border-radius: 8px;
+            padding: 10px;
+            position: relative;
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .play-pause-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .play-pause-btn:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+        .progress-container {
+            flex: 1;
+            height: 6px;
+            background-color: #ddd;
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 3px;
+            width: 0%;
+        }
+
+        .time-display {
+            font-size: 0.8rem;
+            color: #666;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .subscription-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .subscribe-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            background-color: white;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .subscribe-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .subscribe-btn.subscribed {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .subscribe-btn.subscribed::after {
+            content: " ✓";
+            font-weight: bold;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #888;
+            font-size: 1.2rem;
+            grid-column: 1 / -1;
+        }
+
+        .filter-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            background-color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .audio-error {
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .search-container {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .episodes-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Songs</h1>
+        <p>Ваша коллекция аудио эпизодов</p>
+    </header>
+
+    <div class="search-container">
+        <input type="text" class="search-input" placeholder="Поиск по названию или описанию...">
+        <button class="search-button">Найти</button>
+    </div>
+
+    <div class="filter-controls">
+        <button class="filter-btn active" data-filter="all">Все эпизоды</button>
+        <button class="filter-btn" data-filter="subscribed">Подписанные</button>
+    </div>
+
+    <div class="episodes-container" id="episodesContainer">
+        <!-- Эпизоды будут загружены здесь -->
+        <div class="loading">Загрузка эпизодов...</div>
+    </div>
+
+    <script>
+        // Данные об эпизодах
+        const episodes = [
+            {
+                id: 1,
+                title: "Christmas",
+                description: "Christmas, Christmas — ti...",
+                audioFile: "christmas.mp3",
+                duration: "3:45",
+                subscribed: false
+            },
+            {
+                id: 2,
+                title: "INTRO",
+                description: "Present Perfect",
+                audioFile: "present-perfect.mp3",
+                duration: "2:30",
+                subscribed: false
+            },
+            {
+                id: 3,
+                title: "Verse 1",
+                description: "School",
+                audioFile: "school.mp3",
+                duration: "4:12",
+                subscribed: false
+            }
+        ];
+
+        // Глобальные переменные
+        let currentAudio = null;
+        let currentEpisodeId = null;
+
+        // Инициализация приложения
+        document.addEventListener('DOMContentLoaded', function() {
+            renderEpisodes(episodes);
+            setupEventListeners();
+        });
+
+        // Функция для рендеринга эпизодов
+        function renderEpisodes(episodeList) {
+            const container = document.getElementById('episodesContainer');
+            
+            if (episodeList.length === 0) {
+                container.innerHTML = '<div class="no-results">Нет эпизодов, соответствующих вашему запросу.</div>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            episodeList.forEach(episode => {
+                const card = document.createElement('div');
+                card.className = 'episode-card';
+                card.dataset.id = episode.id;
+                
+                card.innerHTML = `
+                    <div class="episode-title">${episode.title}</div>
+                    <div class="episode-description">${episode.description}</div>
+                    <div class="audio-player">
+                        <div class="audio-controls">
+                            <button class="play-pause-btn" data-id="${episode.id}">▶</button>
+                            <div class="progress-container" data-id="${episode.id}">
+                                <div class="progress-bar"></div>
+                            </div>
+                            <div class="time-display" data-id="${episode.id}">0:00 / 0:00</div>
+                        </div>
+                        <div class="audio-error" id="error-${episode.id}"></div>
+                    </div>
+                    <div class="subscription-buttons">
+                        <button class="subscribe-btn ${episode.subscribed ? 'subscribed' : ''}" data-id="${episode.id}">
+                            ${episode.subscribed ? 'Подписан' : 'Подписаться'}
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+                
+                // Создаем аудио элемент и скрываем его
+                const audio = document.createElement('audio');
+                audio.src = episode.audioFile;
+                audio.preload = 'metadata';
+                audio.style.display = 'none';
+                card.appendChild(audio);
+                
+                // Добавляем обработчики событий
+                setupAudioControls(card, audio, episode);
+            });
+        }
+
+        // Настройка управления аудио
+        function setupAudioControls(card, audio, episode) {
+            const playPauseBtn = card.querySelector('.play-pause-btn[data-id="' + episode.id + '"]');
+            const progressBar = card.querySelector('.progress-bar[data-id="' + episode.id + '"]');
+            const progressContainer = card.querySelector('.progress-container[data-id="' + episode.id + '"]');
+            const timeDisplay = card.querySelector('.time-display[data-id="' + episode.id + '"]');
+            const errorDiv = card.querySelector(`#error-${episode.id}`);
+            
+            // Обработчик ошибок загрузки
+            audio.addEventListener('error', function() {
+                errorDiv.textContent = 'Ошибка загрузки аудио. Проверьте файл.';
+                playPauseBtn.disabled = true;
+                playPauseBtn.style.opacity = '0.5';
+            });
+            
+            // Обработчик готовности аудио
+            audio.addEventListener('loadedmetadata', function() {
+                const duration = formatTime(audio.duration);
+                timeDisplay.textContent = `0:00 / ${duration}`;
+                errorDiv.textContent = '';
+            });
+            
+            // Обработчик изменения времени
+            audio.addEventListener('timeupdate', function() {
+                const currentTime = formatTime(audio.currentTime);
+                const duration = formatTime(audio.duration);
+                timeDisplay.textContent = `${currentTime} / ${duration}`;
+                
+                const percent = (audio.currentTime / audio.duration) * 100;
+                progressBar.style.width = percent + '%';
+            });
+            
+            // Обработчик окончания воспроизведения
+            audio.addEventListener('ended', function() {
+                playPauseBtn.textContent = '▶';
+                progressBar.style.width = '0%';
+                timeDisplay.textContent = `0:00 / ${formatTime(audio.duration)}`;
+            });
+            
+            // Обработчик клика на кнопку воспроизведения/паузы
+            playPauseBtn.addEventListener('click', function() {
+                // Останавливаем все другие аудио
+                stopAllAudios();
+                
+                if (audio.paused || audio.ended) {
+                    // Попытка воспроизвести аудио
+                    audio.play().catch(function(error) {
+                        console.error('Ошибка воспроизведения:', error);
+                        errorDiv.textContent = 'Не удалось воспроизвести аудио. Разрешите воспроизведение в браузере.';
+                        playPauseBtn.disabled = true;
+                        playPauseBtn.style.opacity = '0.5';
+                    });
+                    playPauseBtn.textContent = '⏸';
+                    currentAudio = audio;
+                    currentEpisodeId = episode.id;
+                } else {
+                    audio.pause();
+                    playPauseBtn.textContent = '▶';
+                }
+            });
+            
+            // Обработчик клика на полосу прогресса
+            progressContainer.addEventListener('click', function(e) {
+                if (audio.readyState >= 2) { // Проверяем, что метаданные загружены
+                    const rect = progressContainer.getBoundingClientRect();
+                    const percent = (e.clientX - rect.left) / rect.width;
+                    audio.currentTime = percent * audio.duration;
+                }
+            });
+        }
+
+        // Функция для остановки всех аудио
+        function stopAllAudios() {
+            const allCards = document.querySelectorAll('.episode-card');
+            allCards.forEach(card => {
+                const audio = card.querySelector('audio');
+                if (audio && !audio.paused) {
+                    audio.pause();
+                    audio.currentTime = 0;
+                    
+                    // Обновляем кнопку воспроизведения
+                    const playPauseBtn = card.querySelector('.play-pause-btn');
+                    if (playPauseBtn) {
+                        playPauseBtn.textContent = '▶';
+                    }
+                    
+                    // Обновляем прогресс
+                    const progressBar = card.querySelector('.progress-bar');
+                    if (progressBar) {
+                        progressBar.style.width = '0%';
+                    }
+                }
+            });
+        }
+
+        // Форматирование времени (секунды -> MM:SS)
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return '0:00';
+            const minutes = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${minutes}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // Настройка обработчиков событий
+        function setupEventListeners() {
+            // Поиск
+            const searchInput = document.querySelector('.search-input');
+            const searchButton = document.querySelector('.search-button');
+            
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            // Фильтры
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filter = this.dataset.filter;
+                    applyFilter(filter);
+                });
+            });
+            
+            // Подписки
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('subscribe-btn')) {
+                    toggleSubscription(e.target);
+                }
+            });
+        }
+
+        // Выполнение поиска
+        function performSearch() {
+            const searchTerm = document.querySelector('.search-input').value.toLowerCase().trim();
+            
+            if (!searchTerm) {
+                renderEpisodes(episodes);
+                return;
+            }
+            
+            const filteredEpisodes = episodes.filter(episode => 
+                episode.title.toLowerCase().includes(searchTerm) || 
+                episode.description.toLowerCase().includes(searchTerm)
+            );
+            
+            renderEpisodes(filteredEpisodes);
+        }
+
+        // Применение фильтров
+        function applyFilter(filter) {
+            let filteredEpisodes = [];
+            
+            switch(filter) {
+                case 'all':
+                    filteredEpisodes = [...episodes];
+                    break;
+                case 'subscribed':
+                    filteredEpisodes = episodes.filter(episode => episode.subscribed);
+                    break;
+                default:
+                    filteredEpisodes = [...episodes];
+            }
+            
+            renderEpisodes(filteredEpisodes);
+        }
+
+        // Переключение подписки
+        function toggleSubscription(button) {
+            const episodeId = parseInt(button.dataset.id);
+            const episode = episodes.find(e => e.id === episodeId);
+            
+            if (episode) {
+                episode.subscribed = !episode.subscribed;
+                button.textContent = episode.subscribed ? 'Подписан' : 'Подписаться';
+                button.classList.toggle('subscribed');
+            }
+        }
+    </script>
+</body>
+</html>
